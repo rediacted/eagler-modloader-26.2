@@ -124,6 +124,54 @@ echo "teavm-compat: java.awt.Color and the reflection supplier added"
 # reports it as an error; Eaglercraft's linker stops on any error, so only those are let through.
 python3 "$REPO/loader/patch-workspace.py" "$WS"
 
+# Compile AMETHYST's own client layer as part of the Eaglercraft game source.
+# These sources are authored for this project; they are not loaded from a remote web client.
+mkdir -p "$WS/game/src/main/java/amethyst"
+cp "$REPO"/loader/amethyst/src/amethyst/*.java "$WS/game/src/main/java/amethyst/"
+python3 - "$WS/game/src/main/java" <<'PY'
+import os, sys
+
+root = sys.argv[1]
+
+def patch(relative, old, new, label):
+    path = os.path.join(root, relative)
+    with open(path, encoding="utf-8") as f:
+        source = f.read()
+    if new in source:
+        print("AMETHYST: " + label + " already patched")
+        return
+    if old not in source:
+        raise SystemExit("AMETHYST: expected source changed; cannot apply " + label)
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(source.replace(old, new, 1))
+    print("AMETHYST: applied " + label)
+
+patch(
+    "net/minecraft/client/Minecraft.java",
+    "   private void handleKeybinds() {\n",
+    "   private void handleKeybinds() {\n      amethyst.AmethystClient.tick(this);\n",
+    "in-game menu/keybind and module tick"
+)
+
+patch(
+    "net/minecraft/client/gui/Gui.java",
+    "         this.hud.extractRenderState(graphics, deltaTracker);\n         profiler.pop();",
+    "         this.hud.extractRenderState(graphics, deltaTracker);\n"
+    "         profiler.pop();\n"
+    "         amethyst.AmethystClient.renderHud(this.minecraft, graphics);",
+    "live AMETHYST HUD render hook"
+)
+
+patch(
+    "net/minecraft/client/renderer/LightmapRenderStateExtractor.java",
+    "            renderState.brightness = Math.max(0.0F, brightnessOption - darknessEffectBrightnessModifier);",
+    "            renderState.brightness = amethyst.AmethystClient.brightness(\n"
+    "               Math.max(0.0F, brightnessOption - darknessEffectBrightnessModifier)\n"
+    "            );",
+    "Fullbright lightmap hook"
+)
+PY
+
 # Eaglercraft's java.lang.ScopedValue records which values were bound only after binding them, so
 # every value used once stays "bound" (to null) afterwards. Fabric API's registry sync then reads
 # null from IS_SERVER.orElse(false) when joining a world. Record the states first.
