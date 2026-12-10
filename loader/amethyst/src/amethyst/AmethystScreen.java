@@ -8,7 +8,7 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
 
-/** AMETHYST's original in-game ClickGUI for Eaglercraft 26.2. */
+/** HighSix's original in-game ClickGUI for Eaglercraft 26.2. */
 public final class AmethystScreen extends Screen {
     private static final String[] CATEGORIES = {
         "Combat", "Visual", "Movement", "Player", "HUD", "Misc"
@@ -34,7 +34,7 @@ public final class AmethystScreen extends Screen {
     private String activeCategory = "Visual";
 
     public AmethystScreen() {
-        super(Component.literal("AMETHYST Client"));
+        super(Component.literal("HighSix Client"));
     }
 
     @Override
@@ -58,13 +58,13 @@ public final class AmethystScreen extends Screen {
         int panelX = (this.width - panelWidth) / 2;
         int panelY = (this.height - panelHeight) / 2;
 
-        graphics.fill(panelX, panelY, panelX + panelWidth, panelY + panelHeight, 0xF20E0B16);
-        graphics.outline(panelX, panelY, panelWidth, panelHeight, 0xFF8A5DB7);
-        graphics.fill(panelX, panelY, panelX + panelWidth, panelY + 3, 0xFFB98BEE);
+        graphics.fill(panelX, panelY, panelX + panelWidth, panelY + panelHeight, 0xF210080B);
+        graphics.outline(panelX, panelY, panelWidth, panelHeight, 0xFF8F2635);
+        graphics.fill(panelX, panelY, panelX + panelWidth, panelY + 3, 0xFFE34A5F);
 
-        graphics.text(this.font, "AMETHYST", panelX + 20, panelY + 16, 0xFFF1E5FF);
-        graphics.text(this.font, "EAGLERCRAFT 26.2  /  CLIENT BUILD", panelX + 132, panelY + 18, 0xFF9F8DAD);
-        graphics.text(this.font, "RIGHT SHIFT", panelX + panelWidth - 92, panelY + 18, 0xFFBE9CEB);
+        graphics.text(this.font, "HighSix", panelX + 20, panelY + 16, 0xFFFFE8EA);
+        graphics.text(this.font, "EAGLERCRAFT 26.2  /  CLIENT BUILD", panelX + 132, panelY + 18, 0xFFB88E94);
+        graphics.text(this.font, "RIGHT SHIFT", panelX + panelWidth - 92, panelY + 18, 0xFFFF8B98);
 
         int tabY = panelY + 44;
         int tabStart = panelX + 16;
@@ -72,16 +72,16 @@ public final class AmethystScreen extends Screen {
         for (int i = 0; i < CATEGORIES.length; i++) {
             int x = tabStart + i * tabWidth;
             boolean selected = CATEGORIES[i].equals(activeCategory);
-            int color = selected ? 0xFF69448E : 0xFF191421;
+            int color = selected ? 0xFF76202D : 0xFF1B0F12;
             graphics.fill(x, tabY, x + tabWidth - 5, tabY + 25, color);
             if (selected) {
-                graphics.fill(x, tabY + 23, x + tabWidth - 5, tabY + 25, 0xFFD5B2FF);
+                graphics.fill(x, tabY + 23, x + tabWidth - 5, tabY + 25, 0xFFFF9DA7);
             }
-            graphics.text(this.font, CATEGORIES[i], x + 8, tabY + 8, selected ? 0xFFFFFFFF : 0xFFB9AEC8);
+            graphics.text(this.font, CATEGORIES[i], x + 8, tabY + 8, selected ? 0xFFFFFFFF : 0xFFD0B6BA);
         }
 
-        graphics.fill(panelX + 16, panelY + 78, panelX + panelWidth - 16, panelY + 79, 0xFF30253D);
-        graphics.text(this.font, activeCategory.toUpperCase(), panelX + 20, panelY + 91, 0xFFB991E7);
+        graphics.fill(panelX + 16, panelY + 78, panelX + panelWidth - 16, panelY + 79, 0xFF402027);
+        graphics.text(this.font, activeCategory.toUpperCase(), panelX + 20, panelY + 91, 0xFFFF8591);
 
         List<Module> visible = visibleModules();
         if (visible.isEmpty()) {
@@ -100,23 +100,23 @@ public final class AmethystScreen extends Screen {
                 int x = startX + column * (cardWidth + gap);
                 int y = startY + row * 68;
                 boolean enabled = module.ready && AmethystClient.isEnabled(module.id);
-                int fill = enabled ? 0xFF21182D : 0xFF15121D;
-                int edge = enabled ? 0xFF9F71CF : 0xFF393043;
+                int fill = enabled ? 0xFF2B1218 : 0xFF161014;
+                int edge = enabled ? 0xFFE34A5F : 0xFF473039;
 
                 graphics.fill(x, y, x + cardWidth, y + cardHeight, fill);
                 graphics.outline(x, y, cardWidth, cardHeight, edge);
-                graphics.text(this.font, module.name, x + 12, y + 10, 0xFFF0E7F8);
-                graphics.text(this.font, module.description, x + 12, y + 30, 0xFFAA9FB7);
+                graphics.text(this.font, module.name, x + 12, y + 10, 0xFFFFE7E9);
+                graphics.text(this.font, module.description, x + 12, y + 30, 0xFFC5AEB1);
 
                 String status = module.ready ? (enabled ? "ON" : "OFF") : "WIP";
-                int statusColor = !module.ready ? 0xFF9A8BA5 : (enabled ? 0xFFD8BCFF : 0xFF94899E);
+                int statusColor = !module.ready ? 0xFFAB8F93 : (enabled ? 0xFFFFA1AA : 0xFF9E888C);
                 graphics.text(this.font, status, x + cardWidth - 34, y + 10, statusColor);
             }
         }
 
         int footerY = panelY + panelHeight - 22;
-        graphics.text(this.font, "AMETHYST  /  ORIGINAL CLIENT MODULES", panelX + 18, footerY, 0xFF887B98);
-        graphics.text(this.font, "Click a card to toggle", panelX + panelWidth - 145, footerY, 0xFFAFA2BF);
+        graphics.text(this.font, "HighSix  /  ORIGINAL CLIENT MODULES", panelX + 18, footerY, 0xFF9E8187);
+        graphics.text(this.font, "Click a card to toggle", panelX + panelWidth - 145, footerY, 0xFFD3B8BC);
     }
 
     @Override

@@ -1,4 +1,4 @@
-name: Build Eaglercraft 26.2
+name: Build HighSix Client — Eaglercraft 26.2
 
 # Builds Eaglercraft 26.2 with the Fabric mods in mods/ built in, as one standalone HTML file.
 # loader/weave.sh hooks build-time Fabric into the workspace's Gradle build; see the README.
@@ -164,14 +164,14 @@ jobs:
             sed -i 's/^  if (diagnostic) {$/  if (false) {/' wasm-toolchain/link-server-standalone.js
             grep -q '^  if (false) {$' wasm-toolchain/link-server-standalone.js
           fi
-          node wasm-toolchain/build-single-html.js $FAST --output ../out/eaglercraft-26.2-modded.html
-          python3 ../loader/inject-addons.py ../addons ../out/eaglercraft-26.2-modded.html
+          node wasm-toolchain/build-single-html.js $FAST --output ../out/highsix-client-26.2.html
+          python3 ../loader/inject-addons.py ../addons ../out/highsix-client-26.2.html
           grep -v '^#' ../eml/disabled-injectors.txt > ../out/turned-off-injectors.txt 2>/dev/null || true
 
       - name: Upload build
         uses: actions/upload-artifact@v4
         with:
-          name: eaglercraft-26.2-modded
+          name: highSix-client-26.2
           path: |
             out/
             eml/weave.log
@@ -195,7 +195,7 @@ jobs:
           fi
           {
             if [ "$RELEASE" != "true" ]; then echo "Test build: lighter compression, so the file is a bit larger."; echo; fi
-            echo "Eaglercraft 26.2 with these Fabric mods built in (from ${GITHUB_SHA::7}):"
+            echo "HighSix Client — Eaglercraft 26.2 with these Fabric mods built in (from ${GITHUB_SHA::7}):"
             echo; ls mods | grep '\.jar$' | sed 's/^/- /'
             if ls addons/*.js >/dev/null 2>&1; then echo; echo "Add-ons:"; echo; ls addons/*.js | xargs -n1 basename | sed 's/^/- /'; fi
             if [ -s eml/mod-check.md ]; then echo; sed 's/^## Mod check$/### Mod check/' eml/mod-check.md; fi

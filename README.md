@@ -1,6 +1,6 @@
-# eagler-modloader-26.2
+# HighSix Client
 
-**Work in progress.** Fabric mods, built into Eaglercraft 26.2.
+**HighSix Client** combines Eaglercraft 26.2 with compatible client-side mods and an original in-game HUD / ClickGUI layer.
 
 Eaglercraft is Minecraft compiled to run in a web browser. A browser can't load a mod `.jar` while the game is running: the game is no longer Java code once it is in the browser. So this project does what Fabric does at startup **once, during the build**. It takes the Fabric mods in [`mods/`](mods), applies them to the game, and compiles one standalone HTML file with those mods built in. Mod Menu lists them in-game.
 

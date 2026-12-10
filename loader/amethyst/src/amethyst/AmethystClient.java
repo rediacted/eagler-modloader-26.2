@@ -10,9 +10,9 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.resources.Identifier;
 
 /**
- * AMETHYST's original in-game client layer.
+ * HighSix's original in-game client layer.
  *
- * This class is compiled into the Eaglercraft 26.2 game source by the AMETHYST
+ * This class is compiled into the Eaglercraft 26.2 game source by the HighSix
  * build step. It is not a browser overlay or a remote client redirect.
  */
 public final class AmethystClient {
@@ -37,11 +37,11 @@ public final class AmethystClient {
     private static void registerKeys() {
         if (menuKey != null) return;
         KeyMapping.Category category = KeyMapping.Category.eaglerFindOrRegister(
-            Identifier.withDefaultNamespace("amethyst")
+            Identifier.withDefaultNamespace("highsix")
         );
-        menuKey = new KeyMapping("key.amethyst.menu", 344, category); // Right Shift
+        menuKey = new KeyMapping("key.highsix.menu", 344, category); // Right Shift
         zoomKey = new KeyMapping("key.amethyst.zoom", 67, category);  // C
-        System.out.println("[AMETHYST] Client keys registered (Right Shift: menu, C: zoom).");
+        System.out.println("[HighSix] Client keys registered (Right Shift: menu, C: zoom).");
     }
 
     /** Called from Minecraft.handleKeybinds() each client tick. */
@@ -97,7 +97,7 @@ public final class AmethystClient {
         if (isEnabled("fps")) {
             String value = "FPS  " + minecraft.getFps();
             hudBox(graphics, left, top, Math.max(88, minecraft.font.width(value) + 16), 19);
-            graphics.text(minecraft.font, value, left + 8, top + 5, 0xFFEEDFFF);
+            graphics.text(minecraft.font, value, left + 8, top + 5, 0xFFFFE3E6);
             top += 24;
         }
 
@@ -105,7 +105,7 @@ public final class AmethystClient {
             String value = "XYZ  " + minecraft.player.getBlockX() + " / "
                 + minecraft.player.getBlockY() + " / " + minecraft.player.getBlockZ();
             hudBox(graphics, left, top, Math.max(150, minecraft.font.width(value) + 16), 19);
-            graphics.text(minecraft.font, value, left + 8, top + 5, 0xFFEEDFFF);
+            graphics.text(minecraft.font, value, left + 8, top + 5, 0xFFFFE3E6);
             top += 24;
         }
 
@@ -121,9 +121,9 @@ public final class AmethystClient {
     }
 
     private static void hudBox(GuiGraphicsExtractor graphics, int x, int y, int width, int height) {
-        graphics.fill(x, y, x + width, y + height, 0xB90D0A16);
-        graphics.fill(x, y, x + 2, y + height, 0xFFB98BEE);
-        graphics.outline(x, y, width, height, 0x885F477C);
+        graphics.fill(x, y, x + width, y + height, 0xB910080B);
+        graphics.fill(x, y, x + 2, y + height, 0xFFE34A5F);
+        graphics.outline(x, y, width, height, 0x88A52B3A);
     }
 
     private static void drawKey(
@@ -134,10 +134,10 @@ public final class AmethystClient {
         int x,
         int y
     ) {
-        int background = pressed ? 0xFFD3B1FF : 0xB90D0A16;
-        int foreground = pressed ? 0xFF21142F : 0xFFE8DDF5;
+        int background = pressed ? 0xFFFF6B7A : 0xB910080B;
+        int foreground = pressed ? 0xFF260B10 : 0xFFFFE3E6;
         graphics.fill(x, y, x + 20, y + 19, background);
-        graphics.outline(x, y, 20, 19, pressed ? 0xFFEAD7FF : 0x885F477C);
+        graphics.outline(x, y, 20, 19, pressed ? 0xFFEAD7FF : 0x88A52B3A);
         graphics.centeredText(minecraft.font, label, x + 10, y + 5, foreground);
     }
 }
