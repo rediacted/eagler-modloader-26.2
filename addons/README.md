@@ -10,3 +10,6 @@ Fabric mod can't do from inside the browser game, like changing how the page con
 | `eml-voice.js` | The browser half of the built-in Voice Chat: microphone, compression and 3D playback, and Simple Voice Chat's protocol over Wispcraft (the game half is in `loader/voicechat`). | OmegaCat_1325, with Claude | Apache-2.0 |
 
 Only add scripts you trust: an add-on runs with full access to the game page.
+
+
+| `afk-manager.js` | Allows AFK Manager on `https://rediacted.github.io` to manually start/stop a short jump input pulse in an embedded HighSix client. | AFK Manager contributors | Apache-2.0 |
