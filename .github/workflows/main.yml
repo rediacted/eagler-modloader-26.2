@@ -1,0 +1,31 @@
+name: HighSix Client Build
+
+on:
+  workflow_dispatch:
+    inputs:
+      release:
+        description: Create a test release
+        required: false
+        type: boolean
+        default: false
+      diagnostic:
+        description: Run diagnostic checks
+        required: false
+        type: boolean
+        default: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check project files
+        run: |
+          echo "Checking HighSix project..."
+          ls -la
+          echo "Checking build workflow files..."
+          test -f loader/weave.sh
+          test -d addons
+          echo "Project files found."
